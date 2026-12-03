@@ -53,13 +53,23 @@
 │       ├── Salary_Data.csv       — Salary Data, 30 объектов (стаж → зарплата)
 │       └── Advertising.csv       — Advertising (ISLR), 200 объектов (реклама → продажи)
 │
-└── lab04/                        — ЛР №4. Сравнительный анализ алгоритмов классификации
-    ├── lab04_classification.ipynb — kNN, Decision Tree, SVM, MLP: GridSearchCV, метрики, сравнение
-    ├── models.joblib             — лучшие модели и выборки, создаётся блокнотом
-    ├── app_streamlit.py          — доп. задание: интерактивный выбор классификатора и гиперпараметров
-    └── data/                     — наборы данных, использованные в работе
-        ├── breast_cancer.csv     — Breast Cancer Wisconsin (Diagnostic), 569 объектов
-        └── Telco-Customer-Churn.csv — Telco Customer Churn (IBM), 7043 объекта
+├── lab04/                        — ЛР №4. Сравнительный анализ алгоритмов классификации
+│   ├── lab04_classification.ipynb — kNN, Decision Tree, SVM, MLP: GridSearchCV, метрики, сравнение
+│   ├── models.joblib             — лучшие модели и выборки, создаётся блокнотом
+│   ├── app_streamlit.py          — доп. задание: интерактивный выбор классификатора и гиперпараметров
+│   └── data/                     — наборы данных, использованные в работе
+│       ├── breast_cancer.csv     — Breast Cancer Wisconsin (Diagnostic), 569 объектов
+│       └── Telco-Customer-Churn.csv — Telco Customer Churn (IBM), 7043 объекта
+│
+├── lab05/                        — ЛР №5. Ансамблевые методы классификации
+│   └── lab05_ensembles.ipynb     — случайный лес, XGBoost, LightGBM, стэкинг и сравнение с ЛР №4
+│
+├── lab06/                        — ЛР №6. Методы автоматической кластеризации данных
+│   └── lab06_clustering.ipynb    — K-Means, DBSCAN и метод Уорда на Wine и Digits
+│
+└── lab07/                        — ЛР №7. Методы снижения размерности данных
+    ├── lab07_dimensionality_reduction.ipynb — PCA, t-SNE, UMAP и сравнение SVM
+    └── data/                     — Image Segmentation и Ionosphere из UCI
 ```
 
 Единый принцип организации: **одна лабораторная работа — один каталог** `labNN/`,
@@ -181,6 +191,34 @@ conda activate lab1_terminal
 cd lab04
 streamlit run app_streamlit.py
 ```
+
+### ЛР №5. Ансамблевые методы классификации
+
+[Блокнот ЛР №5](lab05/lab05_ensembles.ipynb) использует пайплайны, обученные модели
+и разбиения Breast Cancer и Telco Churn из `lab04/models.joblib`. В блокноте сохранены
+результаты подбора параметров XGBoost и LightGBM, матрицы неточностей и отчёты
+для четырёх ансамблей, а также таблица сравнения с моделями ЛР №4.
+
+Для запуска в Anaconda Jupyter Notebook установите библиотеки в окружение проекта.
+
+```bat
+conda activate lab1_terminal
+python -m pip install xgboost-cpu lightgbm
+```
+
+### ЛР №6. Методы автоматической кластеризации данных
+
+В [блокноте ЛР №6](lab06/lab06_clustering.ipynb) сохранены результаты K-Means, DBSCAN
+и агломеративной кластеризации на наборах Wine и Digits из scikit-learn. Включены графики
+метода «локтя», подбор параметров DBSCAN, диаграммы рассеяния в проекции PCA, дендрограммы и таблицы
+метрик. Среда — Anaconda Jupyter Notebook, окружение `lab1_terminal`.
+
+### ЛР №7. Методы снижения размерности данных
+
+В [блокноте ЛР №7](lab07/lab07_dimensionality_reduction.ipynb) сохранены графики объяснённой
+дисперсии PCA, двумерные проекции PCA, t-SNE и UMAP на двух наборах и таблица сравнения
+F1-macro и времени обучения SVM до и после PCA. Для запуска в окружении `lab1_terminal`
+нужен пакет `umap-learn` (`python -m pip install umap-learn==0.6.0`).
 
 ## Воспроизведение окружения
 
