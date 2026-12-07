@@ -67,9 +67,13 @@
 ├── lab06/                        — ЛР №6. Методы автоматической кластеризации данных
 │   └── lab06_clustering.ipynb    — K-Means, DBSCAN и метод Уорда на Wine и Digits
 │
-└── lab07/                        — ЛР №7. Методы снижения размерности данных
-    ├── lab07_dimensionality_reduction.ipynb — PCA, t-SNE, UMAP и сравнение SVM
-    └── data/                     — Image Segmentation и Ionosphere из UCI
+├── lab07/                        — ЛР №7. Методы снижения размерности данных
+│   ├── lab07_dimensionality_reduction.ipynb — PCA, t-SNE, UMAP и сравнение SVM
+│   └── data/                     — Image Segmentation и Ionosphere из UCI
+│
+└── lab08/                        — ЛР №8. Анализ табличных данных с Mistral
+    ├── lab08_llm_analytics.ipynb — признаки, гипотезы и Markdown-отчёт
+    └── data/                     — два набора покупок с Kaggle
 ```
 
 Единый принцип организации: **одна лабораторная работа — один каталог** `labNN/`,
@@ -219,6 +223,12 @@ python -m pip install xgboost-cpu lightgbm
 дисперсии PCA, двумерные проекции PCA, t-SNE и UMAP на двух наборах и таблица сравнения
 F1-macro и времени обучения SVM до и после PCA. Для запуска в окружении `lab1_terminal`
 нужен пакет `umap-learn` (`python -m pip install umap-learn==0.6.0`).
+
+### ЛР №8. Анализ табличных данных с Mistral
+
+В [блокноте ЛР №8](lab08/lab08_llm_analytics.ipynb) сохранены статистика по 100 строкам каждого
+датасета, ответы Mistral, оценка предложенных признаков и проверка гипотез на полных выборках.
+Для повторного запуска нужен доступ к API из Jupyter.
 
 ## Воспроизведение окружения
 
